@@ -37,10 +37,8 @@ public class Auton extends LinearOpMode {
 
         drive(DRIVE_POWER, 1.0, "Forward");
         //shoot(1, 15);
-        drive(0, 1.0, "Stopped");
         //turnRight(1, 0.5);
-        drive(-DRIVE_POWER, 1.0, "Backward");
-        drive(0, 0, "Done");
+        drive(-DRIVE_POWER, 2.0, "Backward");
     }
 
     // y > 0 = forward, y < 0 = backward
@@ -57,6 +55,10 @@ public class Auton extends LinearOpMode {
         while (opModeIsActive() && System.currentTimeMillis() < end) {
             idle();
         }
+        frontLeftDrive.setPower(0);
+        backLeftDrive.setPower(0);
+        frontRightDrive.setPower(0);
+        backRightDrive.setPower(0);
     }
     /*private void shoot(double shooterPower, double seconds){
         shooter.setPower(shooterPower);
