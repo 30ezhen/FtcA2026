@@ -9,9 +9,6 @@ public class Auton extends LinearOpMode {
     // Tune these
     final double DRIVE_POWER = 0.5;
     //final double SHOOTER_POWER=1;
-    final double FORWARD_TIME = 1.0;  // seconds
-    final double PAUSE_TIME = 1.0;    // seconds stopped
-    final double BACK_TIME = 1.0;     // seconds
 
     // Same signs you use in Movement (order: FL, BL, FR, BR)
     final int[] dir = {-1, 1, 1, 1};
@@ -38,12 +35,11 @@ public class Auton extends LinearOpMode {
         telemetry.update();
         waitForStart();
 
-        drive(DRIVE_POWER, FORWARD_TIME, "Forward");
-        turnRight(1, 0.5);
+        drive(DRIVE_POWER, 1.0, "Forward");
         //shoot(1, 15);
-        drive(0, PAUSE_TIME, "Stopped");
-        turnRight(1, 0.5);
-        drive(DRIVE_POWER, FORWARD_TIME, "Backward");
+        drive(0, 1.0, "Stopped");
+        //turnRight(1, 0.5);
+        drive(-DRIVE_POWER, 1.0, "Backward");
         drive(0, 0, "Done");
     }
 
