@@ -78,7 +78,7 @@ public class BasicOmniOpMode_Linear extends LinearOpMode {
     private DcMotor middleMotor2=null;
     private DcMotor shooterMotor=null;
     private final float intakePower=1;
-    private final float shooterPower=1;
+    private final float shooterPower=0.7f;
     @Override
     public void runOpMode() {
 
