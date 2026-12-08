@@ -43,18 +43,18 @@ public class Auton extends LinearOpMode {
         telemetry.update();
         waitForStart();
 
-        drive(DRIVE_POWER, 3.0, "Forward");
+        drive(0.6, 20.0, "Forward");
         shoot(SHOOTER_POWER, 15);
-        turnRight(1, 0.5);
-        drive(-DRIVE_POWER, 3.0, "Backward");
+        //turnRight(1, 0.5);
+        drive(-0.6, 20.0, "Backward");
     }
 
     // y > 0 = forward, y < 0 = backward
     private void drive(double y, double seconds, String label) {
-        frontLeftDrive.setPower(dir[0] * y);
-        backLeftDrive.setPower(dir[1] * y);
-        frontRightDrive.setPower(dir[2] * y);
-        backRightDrive.setPower(dir[3] * y);
+        frontLeftDrive.setPower(y);
+        backLeftDrive.setPower(-y);
+        frontRightDrive.setPower(-y);
+        backRightDrive.setPower(y);
 
         telemetry.addData("Step", label);
         telemetry.update();
