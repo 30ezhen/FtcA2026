@@ -191,10 +191,26 @@ public class BasicOmniOpMode_Linear extends LinearOpMode {
             backRightDrive.setPower(backRightPower);
 
             //Intake+++
-            intakeMotor.setPower(gamepad1.right_bumper ? intakePower : 0);
-            shooterMotor.setPower(gamepad1.left_bumper ? shooterPower: 0);
-            middleMotor1.setPower(gamepad1.right_bumper ? intakePower : 0);
-            middleMotor2.setPower(gamepad1.right_bumper ? intakePower : 0);
+            if (gamepad1.right_bumper){
+                intakeMotor.setPower(intakePower);
+                middleMotor1.setPower(intakePower);
+                middleMotor2.setPower(intakePower);
+            } else if (gamepad1.right_trigger_pressed){
+                intakeMotor.setPower(-intakePower/2);
+                middleMotor1.setPower(-intakePower/2);
+                middleMotor2.setPower(-intakePower/2);
+            } else {
+                intakeMotor.setPower(0);
+                middleMotor1.setPower(0);
+                middleMotor2.setPower(0);
+            }
+            if (gamepad1.left_bumper){
+                shooterMotor.setPower(shooterPower);
+            } else if (gamepad1.left_trigger_pressed){
+                shooterMotor.setPower(-shooterPower/2);
+            } else {
+                shooterMotor.setPower(0);
+            }
 
             // Show the elapsed game time and wheel power.
             telemetry.addData("Status", "Run Time: " + runtime.toString());
@@ -205,6 +221,8 @@ public class BasicOmniOpMode_Linear extends LinearOpMode {
             telemetry.addData("Right stick x", gamepad1.right_stick_x);
             telemetry.addData("Intake work", gamepad1.right_bumper);
             telemetry.addData("Shooter work", gamepad1.left_bumper);
+            telemetry.addData("Backward Intake", gamepad1.right_trigger_pressed);
+            telemetry.addData("Backward shooter", gamepad1.left_trigger_pressed);
             telemetry.update();
         }
     }
