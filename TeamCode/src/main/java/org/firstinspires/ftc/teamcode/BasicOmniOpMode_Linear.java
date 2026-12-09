@@ -196,7 +196,6 @@ public class BasicOmniOpMode_Linear extends LinearOpMode {
                 middleMotor1.setPower(intakePower);
                 middleMotor2.setPower(intakePower);
             } else if (gamepad1.right_trigger_pressed){
-                intakeMotor.setPower(-intakePower/2);
                 middleMotor1.setPower(-intakePower/2);
                 middleMotor2.setPower(-intakePower/2);
             } else {
