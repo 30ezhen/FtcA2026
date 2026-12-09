@@ -43,10 +43,10 @@ public class Auton extends LinearOpMode {
         telemetry.update();
         waitForStart();
 
-        drive(0.6, 20.0, "Forward");
-        shoot(SHOOTER_POWER, 15);
-        //turnRight(1, 0.5);
-        drive(-0.6, 20.0, "Backward");
+        drive(0.6, 5.0, "Forward");
+        //turnRight
+        shoot(SHOOTER_POWER, 20);
+        drive(-0.6, 5.0, "Backward");
     }
 
     // y > 0 = forward, y < 0 = backward
