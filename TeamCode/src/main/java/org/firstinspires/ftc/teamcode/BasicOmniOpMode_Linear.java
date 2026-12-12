@@ -195,10 +195,10 @@ public class BasicOmniOpMode_Linear extends LinearOpMode {
                 intakeMotor.setPower(intakePower*17/10);
                 middleMotor1.setPower(intakePower);
 
-            } else if (gamepad1.right_trigger_pressed){
+            }/* else if (gamepad1.right_trigger_pressed){
                 middleMotor1.setPower(-intakePower);
 
-            } else {
+            }*/ else {
                 intakeMotor.setPower(0);
                 middleMotor1.setPower(0);
 
@@ -206,14 +206,18 @@ public class BasicOmniOpMode_Linear extends LinearOpMode {
             if (gamepad1.left_bumper){
                 shooterMotor.setPower(shooterPower);
                 middleMotor2.setPower(intakePower);
-            } else if (gamepad1.left_trigger_pressed){
+            } /*else if (gamepad1.left_trigger_pressed){
                 shooterMotor.setPower(-shooterPower);
                 middleMotor2.setPower(-intakePower);
-            } else {
+            }*/ else {
                 shooterMotor.setPower(0);
                 middleMotor2.setPower(0);
             }
-
+            if (gamepad1.right_trigger_pressed){
+                middleMotor2.setPower(intakePower);
+            } else {
+                middleMotor2.setPower(0);
+            }
             // Show the elapsed game time and wheel power.
             telemetry.addData("Status", "Run Time: " + runtime.toString());
             telemetry.addData("Front left/Right", "%4.2f, %4.2f", frontLeftPower, frontRightPower);
