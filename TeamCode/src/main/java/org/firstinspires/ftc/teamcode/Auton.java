@@ -27,14 +27,14 @@ public class Auton extends LinearOpMode {
         middleMotor2=hardwareMap.get(DcMotor.class, "middle2");
         shooterMotor=hardwareMap.get(DcMotor.class, "shooter");
         intakeMotor=hardwareMap.get(DcMotor.class, "intake");
-        frontLeftDrive.setDirection(DcMotor.Direction.REVERSE);
-        backLeftDrive.setDirection(DcMotor.Direction.REVERSE);
+        frontLeftDrive.setDirection(DcMotor.Direction.FORWARD);
+        backLeftDrive.setDirection(DcMotor.Direction.FORWARD);
         middleMotor1.setDirection(DcMotor.Direction.REVERSE);
         middleMotor2.setDirection(DcMotor.Direction.REVERSE);
         intakeMotor.setDirection(DcMotor.Direction.REVERSE);
         shooterMotor.setDirection(DcMotor.Direction.REVERSE);
-        frontRightDrive.setDirection(DcMotor.Direction.FORWARD);
-        backRightDrive.setDirection(DcMotor.Direction.FORWARD);
+        frontRightDrive.setDirection(DcMotor.Direction.REVERSE);
+        backRightDrive.setDirection(DcMotor.Direction.REVERSE);
         for (DcMotor m : new DcMotor[]{frontLeftDrive, backLeftDrive, frontRightDrive, backRightDrive}) {
             m.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
             m.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
@@ -44,18 +44,17 @@ public class Auton extends LinearOpMode {
         telemetry.update();
         waitForStart();
 
-        drive(0.6, 5.0, "Forward");
+        drive(0.8, 1.8, "Forward");
         //turnRight
-        shoot(SHOOTER_POWER, 20);
-        drive(-0.6, 5.0, "Backward");
+
     }
 
     // y > 0 = forward, y < 0 = backward
     private void drive(double y, double seconds, String label) {
-        frontLeftDrive.setPower(y);
+        frontLeftDrive.setPower(-y);
         backLeftDrive.setPower(-y);
         frontRightDrive.setPower(-y);
-        backRightDrive.setPower(y);
+        backRightDrive.setPower(-y);
 
         telemetry.addData("Step", label);
         telemetry.update();

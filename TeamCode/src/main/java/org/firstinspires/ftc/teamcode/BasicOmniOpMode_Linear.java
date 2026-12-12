@@ -77,7 +77,7 @@ public class BasicOmniOpMode_Linear extends LinearOpMode {
     private DcMotor middleMotor1=null;
     private DcMotor middleMotor2=null;
     private DcMotor shooterMotor=null;
-    private final float intakePower=1;
+    private final float intakePower=0.5f;
     private final float shooterPower=0.5f;
     @Override
     public void runOpMode() {
@@ -192,12 +192,12 @@ public class BasicOmniOpMode_Linear extends LinearOpMode {
 
             //Intake+++
             if (gamepad1.right_bumper){
-                intakeMotor.setPower(intakePower);
+                intakeMotor.setPower(intakePower*3/2);
                 middleMotor1.setPower(intakePower);
                 middleMotor2.setPower(intakePower);
             } else if (gamepad1.right_trigger_pressed){
-                middleMotor1.setPower(-intakePower/2);
-                middleMotor2.setPower(-intakePower/2);
+                middleMotor1.setPower(-intakePower);
+                middleMotor2.setPower(-intakePower);
             } else {
                 intakeMotor.setPower(0);
                 middleMotor1.setPower(0);
@@ -206,7 +206,7 @@ public class BasicOmniOpMode_Linear extends LinearOpMode {
             if (gamepad1.left_bumper){
                 shooterMotor.setPower(shooterPower);
             } else if (gamepad1.left_trigger_pressed){
-                shooterMotor.setPower(-shooterPower/2);
+                shooterMotor.setPower(-shooterPower);
             } else {
                 shooterMotor.setPower(0);
             }
